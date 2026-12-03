@@ -1,0 +1,188 @@
+DevType,exp_bucket,Amount,Average,Median
+AI/ML engineer,0-2,45,64974,46406
+AI/ML engineer,3-5,74,78605,55687
+AI/ML engineer,6-10,76,132668,101334
+AI/ML engineer,11-20,68,137415,126486
+AI/ML engineer,21-30,36,176618,156671
+AI/ML engineer,30+,9,158153,130019
+Academic researcher,0-2,53,33109,30000
+Academic researcher,3-5,118,43636,39722
+Academic researcher,6-10,113,57321,56226
+Academic researcher,11-20,118,69381,68536
+Academic researcher,21-30,51,76278,73089
+Academic researcher,30+,28,74827,70052
+Applied scientist,0-2,15,62353,63808
+Applied scientist,3-5,18,98628,66384
+Applied scientist,6-10,30,113986,98605
+Applied scientist,11-20,46,141155,121186
+Applied scientist,21-30,20,126233,103762
+Applied scientist,30+,20,151016,140000
+"Architect, software or solutions",0-2,15,37502,24363
+"Architect, software or solutions",3-5,56,49145,36007
+"Architect, software or solutions",6-10,211,85562,77730
+"Architect, software or solutions",11-20,604,109789,98612
+"Architect, software or solutions",21-30,442,133637,116015
+"Architect, software or solutions",30+,180,140036,128644
+Cloud infrastructure engineer,0-2,13,75103,78890
+Cloud infrastructure engineer,3-5,42,66735,59400
+Cloud infrastructure engineer,6-10,58,137521,98762
+Cloud infrastructure engineer,11-20,87,146659,116015
+Cloud infrastructure engineer,21-30,33,135174,124359
+Cloud infrastructure engineer,30+,7,156732,160000
+Cybersecurity or InfoSec professional,0-2,22,62062,40639
+Cybersecurity or InfoSec professional,3-5,28,70985,72304
+Cybersecurity or InfoSec professional,6-10,35,130845,92812
+Cybersecurity or InfoSec professional,11-20,37,151629,111636
+Cybersecurity or InfoSec professional,21-30,30,140397,133634
+Cybersecurity or InfoSec professional,30+,11,149880,150000
+Data engineer,0-2,32,54526,35268
+Data engineer,3-5,89,64979,59962
+Data engineer,6-10,123,99177,90491
+Data engineer,11-20,121,99887,87000
+Data engineer,21-30,57,132254,118317
+Data engineer,30+,20,139316,131500
+Data or business analyst,0-2,14,23333,16634
+Data or business analyst,3-5,30,49692,40605
+Data or business analyst,6-10,35,56071,60000
+Data or business analyst,11-20,44,75019,65506
+Data or business analyst,21-30,25,96812,83000
+Data or business analyst,30+,10,120585,119890
+Data scientist,0-2,35,46528,46406
+Data scientist,3-5,61,69119,59902
+Data scientist,6-10,86,103977,94500
+Data scientist,11-20,80,119746,106926
+Data scientist,21-30,29,136106,124359
+Data scientist,30+,12,154808,167378
+Database administrator or engineer,0-2,4,41392,45542
+Database administrator or engineer,3-5,8,56239,52206
+Database administrator or engineer,6-10,13,100072,87011
+Database administrator or engineer,11-20,21,120325,74878
+Database administrator or engineer,21-30,29,104436,93387
+Database administrator or engineer,30+,13,135358,136141
+DevOps engineer or professional,0-2,36,45022,38258
+DevOps engineer or professional,3-5,99,66722,54527
+DevOps engineer or professional,6-10,144,90707,79154
+DevOps engineer or professional,11-20,196,115864,105306
+DevOps engineer or professional,21-30,112,127730,110976
+DevOps engineer or professional,30+,31,137025,115720
+"Developer, AI apps or physical AI",0-2,11,33758,31324
+"Developer, AI apps or physical AI",3-5,15,68477,45000
+"Developer, AI apps or physical AI",6-10,27,92980,75410
+"Developer, AI apps or physical AI",11-20,16,123521,116015
+"Developer, AI apps or physical AI",21-30,8,99755,92346
+"Developer, AI apps or physical AI",30+,8,92938,80000
+"Developer, QA or test",0-2,10,17555,11440
+"Developer, QA or test",3-5,39,55681,44821
+"Developer, QA or test",6-10,43,62783,57543
+"Developer, QA or test",11-20,49,85929,69609
+"Developer, QA or test",21-30,16,122437,119000
+"Developer, QA or test",30+,8,122991,124500
+"Developer, back-end",0-2,221,39448,27228
+"Developer, back-end",3-5,562,60264,46406
+"Developer, back-end",6-10,943,92706,75410
+"Developer, back-end",11-20,1173,114710,95299
+"Developer, back-end",21-30,457,128312,111636
+"Developer, back-end",30+,140,141512,131038
+"Developer, desktop or enterprise applications",0-2,84,50441,46406
+"Developer, desktop or enterprise applications",3-5,128,58783,47944
+"Developer, desktop or enterprise applications",6-10,179,87068,75410
+"Developer, desktop or enterprise applications",11-20,249,93645,81210
+"Developer, desktop or enterprise applications",21-30,226,98742,92812
+"Developer, desktop or enterprise applications",30+,133,108206,95000
+"Developer, embedded applications or devices",0-2,78,52997,50151
+"Developer, embedded applications or devices",3-5,126,68394,59160
+"Developer, embedded applications or devices",6-10,162,86540,74352
+"Developer, embedded applications or devices",11-20,167,99183,90057
+"Developer, embedded applications or devices",21-30,92,121734,110687
+"Developer, embedded applications or devices",30+,72,127870,120000
+"Developer, front-end",0-2,91,28053,18943
+"Developer, front-end",3-5,166,50133,41765
+"Developer, front-end",6-10,324,78228,66515
+"Developer, front-end",11-20,285,105310,92000
+"Developer, front-end",21-30,89,114755,102000
+"Developer, front-end",30+,24,111208,96150
+"Developer, full-stack",0-2,533,38160,27844
+"Developer, full-stack",3-5,1151,53520,46406
+"Developer, full-stack",6-10,1716,83521,71929
+"Developer, full-stack",11-20,1987,103251,90353
+"Developer, full-stack",21-30,914,113197,104000
+"Developer, full-stack",30+,314,112284,103278
+"Developer, game or graphics",0-2,15,28951,20883
+"Developer, game or graphics",3-5,33,54856,45246
+"Developer, game or graphics",6-10,45,74628,75000
+"Developer, game or graphics",11-20,65,98624,83531
+"Developer, game or graphics",21-30,13,111425,113815
+"Developer, game or graphics",30+,5,143292,108710
+"Developer, mobile",0-2,40,35955,34496
+"Developer, mobile",3-5,116,37929,32374
+"Developer, mobile",6-10,204,79004,69609
+"Developer, mobile",11-20,237,113564,98612
+"Developer, mobile",21-30,54,148908,125376
+"Developer, mobile",30+,25,124904,132000
+Engineering manager,0-2,4,61098,28379
+Engineering manager,3-5,10,78750,74181
+Engineering manager,6-10,123,108231,95515
+Engineering manager,11-20,306,147009,131802
+Engineering manager,21-30,169,159111,139218
+Engineering manager,30+,47,167869,175000
+Financial analyst or engineer,0-2,4,40513,30184
+Financial analyst or engineer,3-5,10,74234,54915
+Financial analyst or engineer,6-10,11,100166,116015
+Financial analyst or engineer,11-20,12,113133,108420
+Financial analyst or engineer,21-30,9,147836,143000
+Financial analyst or engineer,30+,2,110000,110000
+"Founder, technology or otherwise",0-2,4,43497,36812
+"Founder, technology or otherwise",3-5,8,72265,76606
+"Founder, technology or otherwise",6-10,29,80103,65000
+"Founder, technology or otherwise",11-20,65,123422,90000
+"Founder, technology or otherwise",21-30,38,124307,117412
+"Founder, technology or otherwise",30+,25,119388,97514
+Other (please specify):,0-2,70,41780,35776
+Other (please specify):,3-5,92,55164,49124
+Other (please specify):,6-10,153,85092,63625
+Other (please specify):,11-20,171,115400,96000
+Other (please specify):,21-30,113,111188,95000
+Other (please specify):,30+,76,104488,104413
+Product manager,3-5,4,60954,70827
+Product manager,6-10,21,108258,85851
+Product manager,11-20,37,129093,117667
+Product manager,21-30,33,134646,111374
+Product manager,30+,8,142327,145018
+Project manager,0-2,2,186784,186784
+Project manager,3-5,9,47014,51851
+Project manager,6-10,18,61593,54187
+Project manager,11-20,58,76217,61174
+Project manager,21-30,33,130363,81262
+Project manager,30+,21,128229,118443
+Retired,0-2,1,90000,90000
+Retired,3-5,1,4481,4481
+Retired,11-20,5,70152,81210
+Retired,21-30,9,105743,74878
+Retired,30+,36,80175,56363
+"Senior executive (C-suite, VP, etc.)",3-5,2,27264,27264
+"Senior executive (C-suite, VP, etc.)",6-10,21,76737,58007
+"Senior executive (C-suite, VP, etc.)",11-20,121,135415,117175
+"Senior executive (C-suite, VP, etc.)",21-30,96,174161,169568
+"Senior executive (C-suite, VP, etc.)",30+,33,191544,195000
+Student,0-2,94,23888,13961
+Student,3-5,40,29764,17701
+Student,6-10,13,48767,32831
+Student,11-20,8,40250,28500
+Student,21-30,10,66314,34552
+Student,30+,4,67553,56046
+Support engineer or analyst,0-2,16,39195,34074
+Support engineer or analyst,3-5,17,49770,51554
+Support engineer or analyst,6-10,21,70523,53367
+Support engineer or analyst,11-20,31,68649,74249
+Support engineer or analyst,21-30,17,112665,82370
+Support engineer or analyst,30+,9,93767,104413
+System administrator,0-2,17,37740,41527
+System administrator,3-5,30,36008,32493
+System administrator,6-10,45,77060,69609
+System administrator,11-20,55,72256,61759
+System administrator,21-30,31,97821,92576
+System administrator,30+,20,86615,72439
+"UX, Research Ops or UI design professional",3-5,4,5234,4982
+"UX, Research Ops or UI design professional",6-10,8,57021,33064
+"UX, Research Ops or UI design professional",11-20,18,114323,86846
+"UX, Research Ops or UI design professional",21-30,8,133077,122402

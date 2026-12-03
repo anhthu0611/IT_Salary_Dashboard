@@ -1,0 +1,66 @@
+// state.js - the current filter choices + the data, and helpers to filter it.
+const state = {
+  fields: new Set(),     // ticked fields of work
+  devTypes: new Set(),   // ticked DevTypes
+  region: "Global",
+  country: null,         // null = all countries
+  metric: "median"       // "median" or "mean"
+};
+
+let allRows = [];
+let fieldList = [];
+let regionList = [];
+const devTypesByField = new Map();
+
+function sortOtherLast(a, b) {
+  if (a === "Other" && b !== "Other") return 1;
+  if (b === "Other" && a !== "Other") return -1;
+  return d3.ascending(a, b);
+}
+
+function buildLookups() {
+  fieldList = Array.from(new Set(allRows.map(function (d) { return d.field; }))).sort(sortOtherLast);
+  regionList = Array.from(new Set(allRows.map(function (d) { return d.region; })))
+    .filter(function (r) { return r !== "Unknown"; })
+    .sort(d3.ascending);
+
+  fieldList.forEach(function (field) {
+    const types = new Set(allRows.filter(function (d) { return d.field === field; })
+      .map(function (d) { return d.devType; }));
+    devTypesByField.set(field, Array.from(types).sort(d3.ascending));
+  });
+}
+
+// DevTypes that belong to the currently ticked fields
+function getAvailableDevTypes() {
+  let list = [];
+  state.fields.forEach(function (field) {
+    list = list.concat(devTypesByField.get(field) || []);
+  });
+  return list.sort(d3.ascending);
+}
+
+function getCountriesOfRegion(region) {
+  const set = new Set();
+  allRows.forEach(function (d) { if (d.region === region) set.add(d.country); });
+  return Array.from(set).sort(d3.ascending);
+}
+
+// rows that pass Field of Work + DevType (before region/country)
+function getRoleRows() {
+  return allRows.filter(function (d) {
+    return state.fields.has(d.field) && state.devTypes.has(d.devType);
+  });
+}
+
+// rows that pass every filter - this is what the main chart uses
+function getChartRows() {
+  let rows = getRoleRows();
+  if (state.region !== "Global") {
+    rows = rows.filter(function (d) { return d.region === state.region; });
+  }
+  if (state.country) {
+    rows = rows.filter(function (d) { return d.country === state.country; });
+  }
+  return rows;
+}

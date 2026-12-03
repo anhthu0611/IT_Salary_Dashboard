@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Salary Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="page-header">
+      <h1>IT SALARY DASHBOARD</h1>
+      <p class="subtitle">Developer survey 2025 &middot; yearly compensation in USD</p>
+    </header>
+
+    <div class="layout">
+
+      <!-- ============ LEFT: FILTERS ============ -->
+      <aside class="card filters">
+        <h2>Filters</h2>
+        <p class="muted">Applies to all charts</p>
+
+        <div class="filter">
+          <label class="filter-title">Field of Work</label>
+          <div class="dropdown" id="field-dropdown">
+            <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
+            <div class="dropdown-panel" hidden></div>
+          </div>
+        </div>
+
+        <div class="filter">
+          <label class="filter-title">DevType</label>
+          <div class="dropdown" id="devtype-dropdown">
+            <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
+            <div class="dropdown-panel" hidden></div>
+          </div>
+        </div>
+
+        <div class="filter">
+          <label class="filter-title">Region</label>
+          <div class="dropdown" id="region-dropdown">
+            <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
+            <div class="dropdown-panel" hidden></div>
+          </div>
+        </div>
+
+        <div class="filter">
+          <label class="filter-title">Country</label>
+          <div class="dropdown" id="country-dropdown">
+            <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
+            <div class="dropdown-panel" hidden></div>
+          </div>
+          <p class="muted small" id="country-hint">Select a region first</p>
+        </div>
+
+        <div class="filter">
+          <label class="filter-title">Metric</label>
+          <div class="toggle" id="metric-toggle">
+            <button type="button" class="toggle-btn active" data-metric="median">Median</button>
+            <button type="button" class="toggle-btn" data-metric="mean">Mean</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============ CENTER: MAIN CHART ============ -->
+      <main class="center">
+        <nav class="tabs">
+          <button type="button" class="tab active">Salary &amp; Role Insights</button>
+          <button type="button" class="tab" disabled title="Coming soon">HeatMap</button>
+        </nav>
+
+        <section class="card chart-card">
+          <h3 class="chart-title">Median and mean of yearly compensation by DevType</h3>
+          <p class="muted small" id="chart-subtitle"></p>
+          <div class="chart-wrap">
+            <div id="main-chart"></div>
+            <div id="chart-empty" class="chart-empty" hidden>No data for the current filters.<br>Try ticking more fields or DevTypes, or pick another region/country.</div>
+          </div>
+          <div class="legend">
+            <span><i class="dot bar-dot"></i> Median (bars)</span>
+            <span><i class="dot line-dot"></i> Mean (line)</span>
+            <span><i class="dot faded-dot"></i> Faded bar = fewer than 10 respondents</span>
+          </div>
+        </section>
+
+        <section class="tiles">
+          <div class="tile tile-light">
+            <p class="tile-label">Total DevTypes shown</p>
+            <p class="tile-number" id="tile-count-value">0</p>
+            <svg id="tile-count-spark" class="spark" viewBox="0 0 160 44" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="tile tile-dark">
+            <p class="tile-label">Highest-paying role</p>
+            <p class="tile-big" id="tile-top-name">-</p>
+            <p class="tile-sub" id="tile-top-sub"></p>
+          </div>
+          <div class="tile tile-dark">
+            <p class="tile-label warn">Low sample (N &lt; 10):</p>
+            <p class="tile-big" id="tile-low-value">-</p>
+            <p class="tile-sub" id="tile-low-sub">Among displayed roles</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- ============ RIGHT: REGION / COUNTRY VIEW ============ -->
+      <aside class="side">
+        <section class="card view-card" id="region-view">
+          <div class="view-head">
+            <h3>Region view</h3>
+            <span class="view-name" id="region-name">Global</span>
+          </div>
+          <p class="muted small">Ranking and respondent count are shown below. Groups with N &lt; 10 are flagged because their results may not be representative.</p>
+
+          <p class="muted view-hint" id="region-hint">Pick a region on the left to see how it ranks against the global picture.</p>
+
+          <div id="region-stats" hidden>
+            <div class="rank-box">
+              <p class="rank-label">Salary ranking vs Global</p>
+              <p class="rank-value" id="region-rank">-</p>
+              <p class="rank-sub" id="region-rank-sub"></p>
+            </div>
+            <p class="count-label">Respondents</p>
+            <p class="count-value" id="region-count">0</p>
+            <p class="flag" id="region-flag" hidden>Low sample: may not be representative.</p>
+          </div>
+        </section>
+
+        <section class="card view-card" id="country-view" hidden>
+          <div class="view-head">
+            <h3>Country view</h3>
+            <span class="view-name" id="country-name"></span>
+          </div>
+          <div class="rank-box">
+            <p class="rank-label">Salary ranking within region</p>
+            <p class="rank-value" id="country-rank">-</p>
+            <p class="rank-sub" id="country-rank-sub"></p>
+          </div>
+          <p class="count-label">Respondents</p>
+          <p class="count-value" id="country-count">0</p>
+          <p class="flag" id="country-flag" hidden>Low sample: may not be representative.</p>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="../operations/dataLoader.js"></script>
+  <script src="../operations/stats.js"></script>
+  <script src="../operations/state.js"></script>
+  <script src="../operations/dropdowns.js"></script>
+  <script src="../operations/mainChart.js"></script>
+  <script src="../operations/panels.js"></script>
+  <script src="../operations/main.js"></script>
+</body>
+</html>
