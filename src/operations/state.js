@@ -5,8 +5,10 @@ const state = {
   devTypes: new Set(),   // ticked DevTypes
   region: "Global",
   country: null,         // null = all countries
+  detailOpen: false,     // Show more detail open?
+  countScale: "linear",  // respondents panel in detail view: "linear" or "compressed"
   metric: "mean"         // "mean" or "median". No filter button any more (Phase 3); kept for the
-                         // tiles / Region / Country ranks and the future Mean/Median button on the chart
+                         // tiles / Region / Country ranks and the Mean/Median button of Show more detail
 };
 
 let allRows = [];

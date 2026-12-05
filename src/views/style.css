@@ -148,6 +148,31 @@ body {
 .line-dot { background: var(--blue-dark); }
 .faded-dot { background: var(--blue); opacity: 0.4; }
 
+/* ---------- Show more detail ---------- */
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.detail-btn {
+  flex: none; padding: 7px 14px;
+  background: var(--purple); color: #fff;
+  border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.detail-btn:hover { background: #4a36d0; }
+.detail-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 8px 0 4px; }
+.small-toggle .toggle-btn { padding: 6px 14px; font-size: 13px; }
+#scale-note { margin: 2px 0 0; color: #8a5a00; }
+#detail-chart svg { width: 100%; height: auto; display: block; }
+.detail-head { font-size: 13px; font-weight: 700; fill: #3b3e52; }
+.detail-label { font-size: 12px; fill: #3b3e52; }
+.detail-value { font-size: 11.5px; fill: #5a5e72; }
+.count-bar { fill: var(--warn); }
+.salary-bar { fill: var(--blue); }
+.detail-salary .low-sample .salary-bar { fill-opacity: 0.4; }
+.detail-salary .low-sample .detail-value { font-style: italic; fill: #9a9db0; }
+.count-dot { background: var(--warn); }
+
+/* chart grows: the side column is hidden while detail is open */
+.layout.detail-open { grid-template-columns: 260px minmax(0, 1fr); }
+.layout.detail-open .side { display: none; }
+
 /* ---------- tiles ---------- */
 .tiles { display: grid; grid-template-columns: 1fr 1.6fr 1.6fr; gap: 16px; margin-top: 16px; }
 .tile { border-radius: 10px; padding: 16px 18px; min-height: 150px; }
@@ -194,6 +219,7 @@ body {
   .side { flex-direction: row; flex-wrap: wrap; }
   .side .card { flex: 1 1 280px; }
   .tiles { grid-template-columns: 1fr; }
+  .layout.detail-open { grid-template-columns: 1fr; }
 }
 
 /* ---------- tabs: heatmap tab ---------- */
