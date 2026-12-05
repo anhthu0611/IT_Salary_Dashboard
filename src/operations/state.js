@@ -1,10 +1,11 @@
 // state.js - the current filter choices + the data, and helpers to filter it.
 const state = {
+  activeTab: "main",     // "main" or "heatmap"
   fields: new Set(),     // ticked fields of work
   devTypes: new Set(),   // ticked DevTypes
   region: "Global",
   country: null,         // null = all countries
-  metric: "median"       // "median" or "mean"
+  metric: "mean"       // "median" or "mean"
 };
 
 let allRows = [];
@@ -61,6 +62,15 @@ function getChartRows() {
   }
   if (state.country) {
     rows = rows.filter(function (d) { return d.country === state.country; });
+  }
+  return rows;
+}
+
+// rows for the heatmap tab: DevType + Region only (no Field of Work / Country filter on that tab)
+function getHeatmapRows() {
+  let rows = allRows.filter(function (d) { return state.devTypes.has(d.devType); });
+  if (state.region !== "Global") {
+    rows = rows.filter(function (d) { return d.region === state.region; });
   }
   return rows;
 }

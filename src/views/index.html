@@ -14,14 +14,14 @@
       <p class="subtitle">Developer survey 2025 &middot; yearly compensation in USD</p>
     </header>
 
-    <div class="layout">
+    <div class="layout" id="layout">
 
       <!-- ============ LEFT: FILTERS ============ -->
       <aside class="card filters">
         <h2>Filters</h2>
         <p class="muted">Applies to all charts</p>
 
-        <div class="filter">
+        <div class="filter" data-tabs="main">
           <label class="filter-title">Field of Work</label>
           <div class="dropdown" id="field-dropdown">
             <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
@@ -29,7 +29,7 @@
           </div>
         </div>
 
-        <div class="filter">
+        <div class="filter" data-tabs="main heatmap">
           <label class="filter-title">DevType</label>
           <div class="dropdown" id="devtype-dropdown">
             <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
@@ -37,7 +37,7 @@
           </div>
         </div>
 
-        <div class="filter">
+        <div class="filter" data-tabs="main heatmap">
           <label class="filter-title">Region</label>
           <div class="dropdown" id="region-dropdown">
             <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
@@ -45,7 +45,7 @@
           </div>
         </div>
 
-        <div class="filter">
+        <div class="filter" data-tabs="main">
           <label class="filter-title">Country</label>
           <div class="dropdown" id="country-dropdown">
             <button class="dropdown-btn" type="button"><span class="dropdown-label"></span><span class="chev">&#9662;</span></button>
@@ -54,11 +54,11 @@
           <p class="muted small" id="country-hint">Select a region first</p>
         </div>
 
-        <div class="filter">
+        <div class="filter" data-tabs="main heatmap">
           <label class="filter-title">Metric</label>
           <div class="toggle" id="metric-toggle">
-            <button type="button" class="toggle-btn active" data-metric="median">Median</button>
-            <button type="button" class="toggle-btn" data-metric="mean">Mean</button>
+            <button type="button" class="toggle-btn active" data-metric="mean">Mean</button>
+            <button type="button" class="toggle-btn" data-metric="median">Median</button>
           </div>
         </div>
       </aside>
@@ -66,10 +66,12 @@
       <!-- ============ CENTER: MAIN CHART ============ -->
       <main class="center">
         <nav class="tabs">
-          <button type="button" class="tab active">Salary &amp; Role Insights</button>
-          <button type="button" class="tab" disabled title="Coming soon">HeatMap</button>
+          <button type="button" class="tab active" data-tab="main">Salary &amp; Role Insights</button>
+          <button type="button" class="tab" data-tab="heatmap">HeatMap</button>
         </nav>
 
+        <!-- ----- TAB 1: bar + line chart ----- -->
+        <div id="main-view" data-tabs="main">
         <section class="card chart-card">
           <h3 class="chart-title">Median and mean of yearly compensation by DevType</h3>
           <p class="muted small" id="chart-subtitle"></p>
@@ -101,10 +103,17 @@
             <p class="tile-sub" id="tile-low-sub">Among displayed roles</p>
           </div>
         </section>
+        </div>
+
+        <!-- ----- TAB 2: heatmap (drawn by operations/heatmap.js) ----- -->
+        <section class="card heatmap-card" id="heatmap-view" data-tabs="heatmap" hidden>
+          <h3 class="chart-title">Heatmap</h3>
+          <div id="heatmap-chart"></div>
+        </section>
       </main>
 
       <!-- ============ RIGHT: REGION / COUNTRY VIEW ============ -->
-      <aside class="side">
+      <aside class="side" data-tabs="main">
         <section class="card view-card" id="region-view">
           <div class="view-head">
             <h3>Region view</h3>
@@ -154,6 +163,7 @@
   <script src="../operations/dropdowns.js"></script>
   <script src="../operations/mainChart.js"></script>
   <script src="../operations/panels.js"></script>
+  <script src="../operations/heatmap.js"></script>
   <script src="../operations/main.js"></script>
 </body>
 </html>

@@ -77,8 +77,40 @@ function onCountryPick(country) {
   updateDashboard();
 }
 
-// ----- redraw everything from the current state -----
+// ----- tabs: click only changes state.activeTab, shows that tab's controls, then redraws -----
+function setupTabs() {
+  document.querySelectorAll(".tab[data-tab]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.activeTab = button.dataset.tab;
+      document.querySelectorAll(".tab[data-tab]").forEach(function (b) {
+        b.classList.toggle("active", b === button);
+      });
+      closeAllPanels();
+      hideTooltip();
+      showActiveTabParts();
+      updateDashboard();
+    });
+  });
+}
+
+// every element with data-tabs="main heatmap" is shown only on the tabs listed
+function showActiveTabParts() {
+  document.querySelectorAll("[data-tabs]").forEach(function (part) {
+    part.hidden = part.dataset.tabs.split(" ").indexOf(state.activeTab) < 0;
+  });
+  document.getElementById("layout").classList.toggle("no-side", state.activeTab !== "main");
+}
+
+// ----- redraw: filter rows, then call the draw function of the open tab -----
 function updateDashboard() {
+  if (state.activeTab === "heatmap") {
+    drawHeatmap(getHeatmapRows());
+  } else {
+    updateMainTab();
+  }
+}
+
+function updateMainTab() {
   const rows = getChartRows();
   const summary = sortByMetric(summarizeBy(rows, "devType"), state.metric);
 
@@ -93,7 +125,10 @@ async function startDashboard() {
   allRows = await loadSalaryData(DATA_PATH);
   buildLookups();
   initMainChart();
+  initHeatmap();
   setupFilters();
+  setupTabs();
+  showActiveTabParts();
   updateDashboard();
 }
 

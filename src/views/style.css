@@ -187,3 +187,10 @@ body {
   .side .card { flex: 1 1 280px; }
   .tiles { grid-template-columns: 1fr; }
 }
+
+/* ---------- tabs: heatmap tab ---------- */
+.layout.no-side { grid-template-columns: 260px minmax(0, 1fr); }
+[data-tabs]:not([hidden]) { animation: tabFade 0.25s ease; }
+@keyframes tabFade { from { opacity: 0; } to { opacity: 1; } }
+.heatmap-card { min-height: 420px; }
+.heatmap-placeholder { padding: 40px 0; text-align: center; }
