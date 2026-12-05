@@ -3,9 +3,7 @@
 function updateChartSubtitle() {
   let text = state.region === "Global" ? "Global" : state.region;
   if (state.country) text += " · " + state.country;
-  text += state.detailOpen
-    ? " · sorted by respondents, high to low"
-    : " · sorted by mean salary, high to low";
+  text += " · sorted by mean salary, high to low";
   document.getElementById("chart-subtitle").textContent = text;
 }
 

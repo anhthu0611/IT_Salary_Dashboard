@@ -18,43 +18,6 @@ function setupFilters() {
 
   // Reset all: every filter back to how the page opens
   document.getElementById("reset-all").addEventListener("click", resetAllFilters);
-
-  setupDetailControls();
-}
-
-// ----- Show more detail / Show less, Scale and Mean/Median buttons of the detail view -----
-function setupDetailControls() {
-  document.getElementById("detail-toggle").addEventListener("click", function () {
-    state.detailOpen = !state.detailOpen;
-    hideTooltip();
-    showDetailParts();
-    updateDashboard();
-  });
-
-  setupToggle("scale-toggle", "scale", function (value) { state.countScale = value; });
-  setupToggle("detail-metric-toggle", "metric", function (value) { state.metric = value; });
-}
-
-// a row of .toggle-btn buttons: click one -> it becomes active, onPick(its data value), redraw
-function setupToggle(rootId, dataName, onPick) {
-  const buttons = document.querySelectorAll("#" + rootId + " .toggle-btn");
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      buttons.forEach(function (b) { b.classList.toggle("active", b === button); });
-      onPick(button.dataset[dataName]);
-      updateDashboard();
-    });
-  });
-}
-
-function showDetailParts() {
-  document.getElementById("compact-view").hidden = state.detailOpen;
-  document.getElementById("detail-view").hidden = !state.detailOpen;
-  document.getElementById("detail-toggle").textContent = state.detailOpen ? "Show less" : "Show more detail";
-  document.getElementById("chart-title").textContent = state.detailOpen
-    ? "Respondents and salary by DevType"
-    : "Mean and median yearly compensation by DevType";
-  document.getElementById("layout").classList.toggle("detail-open", state.detailOpen && state.activeTab === "main");
 }
 
 // ----- Reset all -----
@@ -152,7 +115,6 @@ function showActiveTabParts() {
     part.hidden = part.dataset.tabs.split(" ").indexOf(state.activeTab) < 0;
   });
   document.getElementById("layout").classList.toggle("no-side", state.activeTab !== "main");
-  showDetailParts();
 }
 
 // ----- redraw: filter rows, then call the draw function of the open tab -----
@@ -169,11 +131,7 @@ function updateMainTab() {
   // main chart order is always mean, high -> low (no Sort by / Metric button)
   const summary = sortByMetric(summarizeBy(rows, "devType"), "mean");
 
-  if (state.detailOpen) {
-    drawDetailChart(summary);
-  } else {
-    drawMainChart(summary);
-  }
+  drawMainChart(summary);
   updateChartSubtitle();
   updateTiles(summary);
   updateRegionView();
@@ -184,7 +142,6 @@ async function startDashboard() {
   allRows = await loadSalaryData(DATA_PATH);
   buildLookups();
   initMainChart();
-  initDetailChart();
   initHeatmap();
   setupFilters();
   setupTabs();
