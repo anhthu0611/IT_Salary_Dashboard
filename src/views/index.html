@@ -18,7 +18,10 @@
 
       <!-- ============ LEFT: FILTERS ============ -->
       <aside class="card filters">
-        <h2>Filters</h2>
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button type="button" class="reset-all-btn" id="reset-all">Reset all</button>
+        </div>
         <p class="muted">Applies to all charts</p>
 
         <div class="filter" data-tabs="main">
@@ -54,13 +57,6 @@
           <p class="muted small" id="country-hint">Select a region first</p>
         </div>
 
-        <div class="filter" data-tabs="main heatmap">
-          <label class="filter-title">Metric</label>
-          <div class="toggle" id="metric-toggle">
-            <button type="button" class="toggle-btn active" data-metric="mean">Mean</button>
-            <button type="button" class="toggle-btn" data-metric="median">Median</button>
-          </div>
-        </div>
         <p class="flag" data-tabs="heatmap">Heatmap does not use Field of Work or Country.</p>
         <p class="flag" data-tabs="main">Experience does not apply to the main chart.</p>
       </aside>
@@ -75,16 +71,16 @@
         <!-- ----- TAB 1: bar + line chart ----- -->
         <div id="main-view" data-tabs="main">
         <section class="card chart-card">
-          <h3 class="chart-title">Median and mean of yearly compensation by DevType</h3>
+          <h3 class="chart-title">Mean and median yearly compensation by DevType</h3>
           <p class="muted small" id="chart-subtitle"></p>
           <div class="chart-wrap">
             <div id="main-chart"></div>
             <div id="chart-empty" class="chart-empty" hidden>No data for the current filters.<br>Try ticking more fields or DevTypes, or pick another region/country.</div>
           </div>
           <div class="legend">
-            <span><i class="dot bar-dot"></i> Median (bars)</span>
-            <span><i class="dot line-dot"></i> Mean (line)</span>
-            <span><i class="dot faded-dot"></i> Faded bar = fewer than 10 respondents</span>
+            <span><i class="dot bar-dot"></i> Bars = Mean salary</span>
+            <span><i class="dot line-dot"></i> Line = Median salary</span>
+            <span><i class="dot faded-dot"></i> Faded = fewer than 10 respondents</span>
           </div>
         </section>
 

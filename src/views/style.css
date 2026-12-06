@@ -47,6 +47,13 @@ body {
 
 /* ---------- filters ---------- */
 .filters h2 { margin: 0; font-size: 24px; color: #2b2670; }
+.filters-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.reset-all-btn {
+  padding: 6px 12px;
+  background: var(--purple-soft); color: var(--purple);
+  border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.reset-all-btn:hover { background: #e0ddf8; }
 .filters > .muted { margin: 2px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .filter { margin-bottom: 16px; }
 .filter-title { display: block; font-weight: 700; margin-bottom: 6px; }
@@ -125,8 +132,9 @@ body {
 .bar { fill: var(--blue); }
 .bar:hover { fill: #1858c0; }
 .bar.low-sample { fill-opacity: 0.4; }
-.mean-line { fill: none; stroke: var(--blue-dark); stroke-width: 2; }
-.dots circle { fill: #fff; stroke: var(--blue-dark); stroke-width: 2; }
+.median-line { fill: none; stroke: var(--blue-dark); stroke-width: 2; }
+.dots circle { fill: var(--blue-dark); stroke: var(--blue-dark); stroke-width: 2; }
+.dots circle.low-sample { fill: #fff; }
 .grid line { stroke: #e6e8f0; }
 .x-axis text { font-size: 11px; fill: #3b3e52; }
 .y-axis text { font-size: 12px; fill: #5a5e72; }
