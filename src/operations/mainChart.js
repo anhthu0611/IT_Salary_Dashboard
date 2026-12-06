@@ -1,4 +1,5 @@
-// mainChart.js - bars = median, line = mean, one bar per DevType.
+// mainChart.js - bars = mean, line = median (straight segments), one bar per DevType.
+// Low sample (N < 10): faded bar + hollow median dot.
 const chartSize = { width: 860, height: 470 };
 const chartMargin = { top: 16, right: 16, bottom: 175, left: 100 };
 const innerWidth = chartSize.width - chartMargin.left - chartMargin.right;
@@ -17,7 +18,7 @@ function initMainChart() {
   xAxisGroup = chartGroup.append("g").attr("class", "x-axis").attr("transform", "translate(0," + innerHeight + ")");
   yAxisGroup = chartGroup.append("g").attr("class", "y-axis");
   barsGroup = chartGroup.append("g").attr("class", "bars");
-  linePath = chartGroup.append("path").attr("class", "mean-line");
+  linePath = chartGroup.append("path").attr("class", "median-line");
   dotsGroup = chartGroup.append("g").attr("class", "dots");
 }
 
@@ -25,7 +26,7 @@ function shortenLabel(text) {
   return text.length > 26 ? text.slice(0, 25) + "…" : text;
 }
 
-// summary: [{ key, n, median, mean }] already sorted by the selected metric
+// summary: [{ key, n, median, mean }] already sorted by mean, high -> low
 function drawMainChart(summary) {
   document.getElementById("chart-empty").hidden = summary.length > 0;
 
@@ -50,7 +51,7 @@ function drawMainChart(summary) {
     .attr("transform", "rotate(-40)")
     .style("text-anchor", "end");
 
-  // ----- bars (median) -----
+  // ----- bars (mean) -----
   barsGroup.selectAll("rect.bar")
     .data(summary, function (d) { return d.key; })
     .join(
@@ -72,14 +73,14 @@ function drawMainChart(summary) {
     .transition().duration(CHART_TIME)
     .attr("x", function (d) { return x(d.key); })
     .attr("width", x.bandwidth())
-    .attr("y", function (d) { return y(d.median); })
-    .attr("height", function (d) { return innerHeight - y(d.median); });
+    .attr("y", function (d) { return y(d.mean); })
+    .attr("height", function (d) { return innerHeight - y(d.mean); });
 
-  // ----- line (mean) -----
+  // ----- line (median): straight segments, no smoothing -----
   const lineMaker = d3.line()
     .x(function (d) { return x(d.key) + x.bandwidth() / 2; })
-    .y(function (d) { return y(d.mean); })
-    .curve(d3.curveMonotoneX);
+    .y(function (d) { return y(d.median); })
+    .curve(d3.curveLinear);
 
   linePath.datum(summary).transition().duration(CHART_TIME).attr("d", lineMaker);
 
@@ -94,11 +95,12 @@ function drawMainChart(summary) {
       function (update) { return update; },
       function (exit) { return exit.remove(); }
     )
+    .classed("low-sample", function (d) { return d.n < LOW_SAMPLE; })
     .on("mousemove", showTooltip)
     .on("mouseleave", hideTooltip)
     .transition().duration(CHART_TIME)
     .attr("cx", function (d) { return x(d.key) + x.bandwidth() / 2; })
-    .attr("cy", function (d) { return y(d.mean); });
+    .attr("cy", function (d) { return y(d.median); });
 }
 
 // ----- tooltip -----
@@ -106,8 +108,8 @@ function showTooltip(event, d) {
   const tip = document.getElementById("tooltip");
   tip.innerHTML =
     "<strong>" + d.key + "</strong><br>" +
-    "Median: " + formatMoney(d.median) + "<br>" +
     "Mean: " + formatMoney(d.mean) + "<br>" +
+    "Median: " + formatMoney(d.median) + "<br>" +
     "Respondents: " + d3.format(",")(d.n) +
     (d.n < LOW_SAMPLE ? "<br><span class='tip-warn'>Low sample</span>" : "");
   tip.hidden = false;

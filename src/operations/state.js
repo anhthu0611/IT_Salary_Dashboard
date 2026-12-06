@@ -5,7 +5,8 @@ const state = {
   devTypes: new Set(),   // ticked DevTypes
   region: "Global",
   country: null,         // null = all countries
-  metric: "mean"       // "median" or "mean"
+  metric: "mean"         // "mean" or "median". No filter button any more (Phase 3); kept for the
+                         // tiles / Region / Country ranks and the future Mean/Median button on the chart
 };
 
 let allRows = [];

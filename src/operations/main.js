@@ -16,16 +16,32 @@ function setupFilters() {
   // Country: disabled until a region is picked
   rebuildCountryDropdown();
 
-  // Metric toggle
-  document.querySelectorAll("#metric-toggle .toggle-btn").forEach(function (button) {
-    button.addEventListener("click", function () {
-      state.metric = button.dataset.metric;
-      document.querySelectorAll("#metric-toggle .toggle-btn").forEach(function (b) {
-        b.classList.toggle("active", b === button);
-      });
-      updateDashboard();
-    });
-  });
+  // Reset all: every filter back to how the page opens
+  document.getElementById("reset-all").addEventListener("click", resetAllFilters);
+}
+
+// ----- Reset all -----
+// Field = all fields, DevType = all roles, Region = Global, Country = none.
+// Region view goes back to its start text and Country view hides (both follow state in updateDashboard).
+function resetAllFilters() {
+  closeAllPanels();
+  hideTooltip();
+
+  state.fields.clear();
+  fieldList.forEach(function (field) { state.fields.add(field); });
+  buildMultiDropdown("field-dropdown", fieldList, state.fields, "All fields", onFieldChange);
+  rebuildDevTypeDropdown();
+
+  state.region = "Global";
+  state.country = null;
+  rebuildRegionDropdown();
+  rebuildCountryDropdown();
+
+  // Experience filter lives on the Heatmap tab (T2). When it exists, it should define
+  // resetExperienceFilter() to tick all 6 buckets again; Reset all calls it here.
+  if (typeof resetExperienceFilter === "function") resetExperienceFilter();
+
+  updateDashboard();
 }
 
 // ----- field changed: DevType list follows the ticked fields (and resets to all ticked) -----
@@ -112,7 +128,8 @@ function updateDashboard() {
 
 function updateMainTab() {
   const rows = getChartRows();
-  const summary = sortByMetric(summarizeBy(rows, "devType"), state.metric);
+  // main chart order is always mean, high -> low (no Sort by / Metric button)
+  const summary = sortByMetric(summarizeBy(rows, "devType"), "mean");
 
   drawMainChart(summary);
   updateChartSubtitle();

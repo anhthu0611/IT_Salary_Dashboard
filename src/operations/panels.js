@@ -3,7 +3,7 @@
 function updateChartSubtitle() {
   let text = state.region === "Global" ? "Global" : state.region;
   if (state.country) text += " · " + state.country;
-  text += " · sorted by " + metricLabel(state.metric).toLowerCase();
+  text += " · sorted by mean salary, high to low";
   document.getElementById("chart-subtitle").textContent = text;
 }
 
@@ -36,7 +36,7 @@ function updateTiles(summary) {
   } else {
     const best = pool.reduce(function (a, b) { return b[metric] > a[metric] ? b : a; });
     nameEl.textContent = best.key;
-    subEl.textContent = metricLabel(metric) + " " + formatMoney(best[metric]) + " · based on selected metric";
+    subEl.textContent = metricLabel(metric) + " salary " + formatMoney(best[metric]);
   }
 
   // tile 3: salary range of the low-sample roles
@@ -75,7 +75,7 @@ function updateRegionView() {
   const mine = regionSummary.find(function (d) { return d.key === state.region; });
   const result = rankOf(regionSummary, state.region, state.metric);
 
-  fillRankBox("region", mine, result, "Ranked by selected salary metric");
+  fillRankBox("region", mine, result, "Ranked by " + metricLabel(state.metric) + " salary");
 }
 
 // ---------- Country view ----------
