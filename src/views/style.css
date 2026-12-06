@@ -202,6 +202,7 @@ body {
 @keyframes tabFade { from { opacity: 0; } to { opacity: 1; } }
 .heatmap-card { min-height: 420px; }
 .heatmap-placeholder { padding: 40px 0; text-align: center; }
+<<<<<<< HEAD
 .pill-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pill {
   padding: 6px 0; border-radius: 999px; cursor: pointer;
@@ -277,3 +278,42 @@ body {
   background: #fff;
   border: 1px dashed #aaa;
 }
+=======
+
+/* ---------- Show detail (respondents | salary) ---------- */
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.chart-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.detail-btn {
+  padding: 7px 14px;
+  background: var(--purple-soft); color: var(--purple);
+  border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.detail-btn:hover { background: #e0ddf8; }
+.small-toggle { border-radius: 8px; }
+.small-toggle .toggle-btn { padding: 6px 12px; font-size: 13px; }
+
+#detail-chart svg { width: 100%; height: auto; display: block; }
+.dhead { font-size: 13px; font-weight: 700; fill: #3b3e52; }
+.drow-bg { fill: transparent; }
+.row:hover .drow-bg { fill: #f4f4fb; }
+.dbar-left { fill: var(--blue); }
+.dbar-right { fill: var(--warn); }
+.row.low-sample .dbar { fill-opacity: 0.4; }
+.dlabel { font-size: 11.5px; fill: #2b2e42; }
+.dval { font-size: 11.5px; fill: #4a4d63; }
+.gold-dot { background: var(--warn); }
+
+/* ---------- slow change between the two charts ---------- */
+#main-chart, #detail-chart { transition: opacity 0.3s ease; }
+#main-chart.fade-out, #detail-chart.fade-out { opacity: 0; }
+#main-chart:not([hidden]), #detail-chart:not([hidden]) { animation: chartIn 0.7s ease; }
+@keyframes chartIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* sort switch + metric switch can wrap on narrow screens */
+.chart-tools { flex-wrap: wrap; justify-content: flex-end; }
+/* legend on the left, Show detail button on the bottom right */
+.chart-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+>>>>>>> main

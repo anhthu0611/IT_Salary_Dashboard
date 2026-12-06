@@ -96,6 +96,71 @@ function onCountryPick(country) {
   updateDashboard();
 }
 
+// ----- Show detail button + Mean/Median switch (top-right of the chart) -----
+function setupDetailButton() {
+  document.getElementById("detail-btn").addEventListener("click", switchDetailMode);
+
+    document.querySelectorAll("#sort-switch .toggle-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.sortBy = button.dataset.sort;
+      applyDetailMode();
+      updateDashboard();
+    });
+  });
+  document.querySelectorAll("#metric-switch .toggle-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.metric = button.dataset.metric;
+      applyDetailMode();
+      updateDashboard();
+    });
+  });
+}
+
+  document.querySelectorAll("#metric-switch .toggle-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.metric = button.dataset.metric;
+      applyDetailMode();
+      updateDashboard();
+    });
+  });
+
+// fade the old chart out, swap, then the new chart fades in (see chartIn in style.css)
+let switchingChart = false;
+function switchDetailMode() {
+  if (switchingChart) return;            // ignore clicks while the animation is running
+  switchingChart = true;
+
+  const oldChart = document.getElementById(state.detailMode ? "detail-chart" : "main-chart");
+  oldChart.classList.add("fade-out");
+
+  setTimeout(function () {
+    oldChart.classList.remove("fade-out");
+    state.detailMode = !state.detailMode;
+    applyDetailMode();
+    updateDashboard();
+    switchingChart = false;
+  }, 300);
+}
+
+// show/hide the pieces that belong to normal view or detail view
+function applyDetailMode() {
+  hideTooltip();
+  document.getElementById("main-chart").hidden = state.detailMode;
+  document.getElementById("detail-chart").hidden = !state.detailMode;
+  document.getElementById("sort-switch").hidden = !state.detailMode;
+  document.getElementById("metric-switch").hidden = !state.detailMode;
+  document.getElementById("legend-main").hidden = state.detailMode;
+  document.getElementById("legend-detail").hidden = !state.detailMode;
+  document.getElementById("detail-btn").textContent = state.detailMode ? "Show less" : "Show detail";
+  document.getElementById("legend-metric").textContent = metricLabel(state.metric);
+  document.querySelectorAll("#sort-switch .toggle-btn").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.sort === state.sortBy);
+  });
+  document.querySelectorAll("#metric-switch .toggle-btn").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.metric === state.metric);
+  });
+}
+
 // ----- tabs: click only changes state.activeTab, shows that tab's controls, then redraws -----
 function setupTabs() {
   document.querySelectorAll(".tab[data-tab]").forEach(function (button) {
@@ -208,7 +273,13 @@ function updateMainTab() {
   // main chart order is always mean, high -> low (no Sort by / Metric button)
   const summary = sortByMetric(summarizeBy(rows, "devType"), "mean");
 
-  drawMainChart(summary);
+    if (state.detailMode) {
+        // order: by respondents ("n") or by the selected salary metric, big -> small
+    const sortKey = state.sortBy === "respondents" ? "n" : state.metric;
+    drawDetailChart(sortByMetric(summary, sortKey));
+  } else {
+    drawMainChart(summary);
+  }
   updateChartSubtitle();
   updateTiles(summary);
   updateRegionView();
@@ -219,9 +290,12 @@ async function startDashboard() {
   allRows = await loadSalaryData(DATA_PATH);
   buildLookups();
   initMainChart();
+  initDetailChart();
   initHeatmap();
   setupFilters();
   setupTabs();
+  setupDetailButton();
+  applyDetailMode();
   showActiveTabParts();
   updateDashboard();
 }

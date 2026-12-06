@@ -84,15 +84,36 @@
         <!-- ----- TAB 1: bar + line chart ----- -->
         <div id="main-view" data-tabs="main">
         <section class="card chart-card">
-          <h3 class="chart-title">Mean and median yearly compensation by DevType</h3>
-          <p class="muted small" id="chart-subtitle"></p>
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Mean and median yearly compensation by DevType</h3>
+              <p class="muted small" id="chart-subtitle"></p>
+            </div>
+            <div class="chart-tools">
+              <div class="toggle small-toggle" id="sort-switch" hidden>
+                <button type="button" class="toggle-btn" data-sort="respondents">Respondents</button>
+                <button type="button" class="toggle-btn" data-sort="salary">Salary</button>
+              </div>
+              <div class="toggle small-toggle" id="metric-switch" hidden>
+                <button type="button" class="toggle-btn" data-metric="mean">Mean</button>
+                <button type="button" class="toggle-btn" data-metric="median">Median</button>
+              </div>
+              <button type="button" class="detail-btn" id="detail-btn">Show detail</button>
+            </div>
+          </div>
           <div class="chart-wrap">
             <div id="main-chart"></div>
+            <div id="detail-chart" hidden></div>
             <div id="chart-empty" class="chart-empty" hidden>No data for the current filters.<br>Try ticking more fields or DevTypes, or pick another region/country.</div>
           </div>
-          <div class="legend">
+          <div class="legend" id="legend-main">
             <span><i class="dot bar-dot"></i> Bars = Mean salary</span>
             <span><i class="dot line-dot"></i> Line = Median salary</span>
+            <span><i class="dot faded-dot"></i> Faded = fewer than 10 respondents</span>
+          </div>
+          <div class="legend" id="legend-detail" hidden>
+            <span><i class="dot bar-dot"></i> Left = respondents</span>
+            <span><i class="dot gold-dot"></i> Right = <span id="legend-metric">Mean</span> salary</span>
             <span><i class="dot faded-dot"></i> Faded = fewer than 10 respondents</span>
           </div>
         </section>
