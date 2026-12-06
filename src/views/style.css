@@ -202,7 +202,6 @@ body {
 @keyframes tabFade { from { opacity: 0; } to { opacity: 1; } }
 .heatmap-card { min-height: 420px; }
 .heatmap-placeholder { padding: 40px 0; text-align: center; }
-<<<<<<< HEAD
 .pill-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pill {
   padding: 6px 0; border-radius: 999px; cursor: pointer;
@@ -278,7 +277,6 @@ body {
   background: #fff;
   border: 1px dashed #aaa;
 }
-=======
 
 /* ---------- Show detail (respondents | salary) ---------- */
 .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -316,4 +314,3 @@ body {
 .chart-tools { flex-wrap: wrap; justify-content: flex-end; }
 /* legend on the left, Show detail button on the bottom right */
 .chart-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
->>>>>>> main
