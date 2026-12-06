@@ -56,7 +56,20 @@
           </div>
           <p class="muted small" id="country-hint">Select a region first</p>
         </div>
+        <div class="filter" data-tabs="heatmap">
+          <label class="filter-title">Experience</label>
+          <div class="pill-group" id="experience-buttons"></div>
+          <p class="muted small" id="experience-count"></p>
+        </div>
 
+        <div class="filter" data-tabs="heatmap">
+          <label class="filter-title">Metric</label>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-metric="median">Median</button>
+            <button type="button" class="seg-btn" data-metric="mean">Mean</button>
+          </div>
+          <p class="muted small">Median is less affected by very high salaries.</p>
+        </div>
         <p class="flag" data-tabs="heatmap">Heatmap does not use Field of Work or Country.</p>
         <p class="flag" data-tabs="main">Experience does not apply to the main chart.</p>
       </aside>
@@ -104,10 +117,15 @@
         </div>
 
         <!-- ----- TAB 2: heatmap (drawn by operations/heatmap.js) ----- -->
-        <section class="card heatmap-card" id="heatmap-view" data-tabs="heatmap" hidden>
-          <h3 class="chart-title">Heatmap</h3>
-          <div id="heatmap-chart"></div>
-        </section>
+      <section class="card heatmap-card" id="heatmap-view" data-tabs="heatmap" hidden>
+        <h3 class="chart-title" id="heatmap-title">
+          Median salary (USD / yr) by DevType × Experience
+        </h3>
+        <p class="muted small" id="heatmap-subtitle"></p>
+        <div id="heatmap-chart"></div>
+      <!----Legend---->
+      </section>
+      <div id="heatmap-legend" class="heatmap-legend" data-tabs="heatmap" hidden></div>
       </main>
 
       <!-- ============ RIGHT: REGION / COUNTRY VIEW ============ -->

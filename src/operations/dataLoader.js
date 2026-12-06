@@ -3,6 +3,7 @@
 // and every number on the page (N, ranks, tiles) is computed without them.
 // Path is relative to src/views/index.html
 const DATA_PATH = "../../data/clean_survey_2025_with_region.csv";
+// CSV for heatmap
 const EXCLUDED_DEVTYPES = ["Student", "Retired"];
 
 function loadSalaryData(path) {
@@ -13,7 +14,8 @@ function loadSalaryData(path) {
       field: row.FieldOfWork,
       country: row.Country,
       region: row.Region,
-      salary: +row.ConvertedCompYearly
+      salary: +row.ConvertedCompYearly,
+      expBucket: String(row.Exp_bucket).trim()
     };
   });
 }

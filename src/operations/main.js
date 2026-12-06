@@ -15,6 +15,9 @@ function setupFilters() {
 
   // Country: disabled until a region is picked
   rebuildCountryDropdown();
+  
+  // Heatmap filters: Experience + Metric
+  setupHeatmapFilters();
 
   // Reset all: every filter back to how the page opens
   document.getElementById("reset-all").addEventListener("click", resetAllFilters);
@@ -116,14 +119,88 @@ function showActiveTabParts() {
   });
   document.getElementById("layout").classList.toggle("no-side", state.activeTab !== "main");
 }
+// ----- Heatmap filters: Experience + Metric -----
+function setupHeatmapFilters() {
+  const box = document.getElementById("experience-buttons");
+  box.innerHTML = "";
+  experienceBuckets.forEach(function (b) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill";
+    btn.dataset.bucket = b;
+    btn.textContent = b;
+    box.appendChild(btn);
+  });
 
+  box.addEventListener("click", function (event) {
+    const btn = event.target.closest(".pill");
+    if (!btn) return;
+    const b = btn.dataset.bucket;
+    if (state.expBuckets.has(b)) {
+      if (state.expBuckets.size === 1) return;   // don't allow all 6 to be unticked
+      state.expBuckets.delete(b);
+    } else {
+      state.expBuckets.add(b);
+    }
+    renderHeatmapFilters();
+    updateDashboard();
+  });
+
+  // Metric: 2 buttons, one listener for the group
+  document.querySelector(".seg-group").addEventListener("click", function (event) {
+    const btn = event.target.closest(".seg-btn");
+    if (!btn) return;
+    state.heatmapMetric = btn.dataset.metric;
+    renderHeatmapFilters();
+    updateDashboard();
+  });
+
+  renderHeatmapFilters();
+}
+
+
+// ----- redraw the heatmap filters (Experience + Metric) -----
+function renderHeatmapFilters() {
+  document.querySelectorAll("#experience-buttons .pill").forEach(function (btn) {
+    btn.classList.toggle("off", !state.expBuckets.has(btn.dataset.bucket));
+  });
+  document.getElementById("experience-count").textContent =
+    state.expBuckets.size + " of " + experienceBuckets.length + " buckets";
+
+  document.querySelectorAll(".seg-btn").forEach(function (btn) {
+    btn.classList.toggle("active", btn.dataset.metric === state.heatmapMetric);
+  });
+}
+
+// ----- Reset experience filter: tick all 6 buckets, reset metric to median -----
+function resetExperienceFilter() {
+  experienceBuckets.forEach(function (b) { state.expBuckets.add(b); });
+  state.heatmapMetric = "median";
+  renderHeatmapFilters();
+}
+
+// title + subtitle heatmap
+function updateHeatmapSubtitle() {
+  const metricName = state.heatmapMetric === "mean" ? "Mean" : "Median";
+  const buckets = experienceBuckets.filter(function (b) { return state.expBuckets.has(b); });
+  const expText = buckets.length === experienceBuckets.length
+    ? "all 6 buckets"
+    : buckets.join(", ") + " yrs";
+  const place = state.country || state.region;
+
+  document.getElementById("heatmap-title").textContent =
+    metricName + " salary (USD / yr) by DevType × Experience";
+  document.getElementById("heatmap-subtitle").textContent =
+    "Experience: " + expText + " · Region: " + place + " · Hatched = N < 10";
+}
 // ----- redraw: filter rows, then call the draw function of the open tab -----
 function updateDashboard() {
   if (state.activeTab === "heatmap") {
-    drawHeatmap(getHeatmapRows());
-  } else {
-    updateMainTab();
+    drawHeatmap(getHeatmapRows(), state.heatmapMetric, state.expBuckets);
+    updateHeatmapSubtitle();
+    return;
   }
+  updateMainTab();
 }
 
 function updateMainTab() {

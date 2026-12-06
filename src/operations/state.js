@@ -5,8 +5,10 @@ const state = {
   devTypes: new Set(),   // ticked DevTypes
   region: "Global",
   country: null,         // null = all countries
-  metric: "mean"         // "mean" or "median". No filter button any more (Phase 3); kept for the
+  metric: "mean",        // "mean" or "median". No filter button any more (Phase 3); kept for the
                          // tiles / Region / Country ranks and the future Mean/Median button on the chart
+  heatmapMetric: "median",
+  expBuckets: new Set(["0-2", "3-5", "6-10", "11-20", "21-30", "30+"])
 };
 
 let allRows = [];
@@ -69,9 +71,40 @@ function getChartRows() {
 
 // rows for the heatmap tab: DevType + Region only (no Field of Work / Country filter on that tab)
 function getHeatmapRows() {
-  let rows = allRows.filter(function (d) { return state.devTypes.has(d.devType); });
-  if (state.region !== "Global") {
-    rows = rows.filter(function (d) { return d.region === state.region; });
-  }
-  return rows;
+  const rows = getChartRows().filter(function (d) {
+    return d.expBucket && Number.isFinite(d.salary);
+  });
+
+  const grouped = d3.rollup(
+    rows,
+    function (list) {
+      const salaries = list.map(function (d) { return d.salary; });
+      return {
+        amount: list.length,
+        average: d3.mean(salaries),
+        median: d3.median(salaries)
+      };
+    },
+    function (d) { return d.devType; },
+    function (d) { return d.expBucket; }
+  );
+
+  const result = [];
+  grouped.forEach(function (byBucket, devType) {
+    byBucket.forEach(function (stats, expBucket) {
+      result.push({
+        devType: devType,
+        expBucket: expBucket,
+        amount: stats.amount,
+        average: stats.average,
+        median: stats.median
+      });
+    });
+  });
+  return result;
+}
+function resetExperienceFilter() {
+  ["0-2", "3-5", "6-10", "11-20", "21-30", "30+"].forEach(function (b) {
+    state.expBuckets.add(b);
+  });
 }
