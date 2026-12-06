@@ -120,3 +120,78 @@ function showTooltip(event, d) {
 function hideTooltip() {
   document.getElementById("tooltip").hidden = true;
 }
+
+// =====================================================================
+// "Show detail" chart: left = respondents, right = salary (Mean or Median), role name in the middle
+// =====================================================================
+const detail = { width: 860, rowH: 26, top: 40, bottom: 12, pad: 10, centerW: 210 };
+let detailSvg, detailRows;
+
+function initDetailChart() {
+  detailSvg = d3.select("#detail-chart")
+    .append("svg")
+    .attr("viewBox", "0 0 " + detail.width + " 300");
+  detailSvg.append("text").attr("class", "dhead dhead-left").attr("y", 22).attr("text-anchor", "end");
+  detailSvg.append("text").attr("class", "dhead dhead-right").attr("y", 22);
+  detailRows = detailSvg.append("g");
+}
+
+function rowY(i) { return detail.top + i * detail.rowH; }
+
+// summary: [{ key, n, median, mean }] sorted by the selected salary metric, high -> low
+function drawDetailChart(summary) {
+  document.getElementById("chart-empty").hidden = summary.length > 0;
+
+  const metric = state.metric;
+  const sideW = (detail.width - 2 * detail.pad - detail.centerW) / 2;
+  const leftEdge = detail.pad + sideW;           // left bars grow to the LEFT from here
+  const rightStart = leftEdge + detail.centerW;  // right bars grow to the RIGHT from here
+  const barH = detail.rowH - 8;
+  const midY = detail.rowH / 2;
+
+  detailSvg.attr("viewBox", "0 0 " + detail.width + " " + (detail.top + summary.length * detail.rowH + detail.bottom));
+
+  const maxN = d3.max(summary, function (d) { return d.n; }) || 1;
+  const maxPay = d3.max(summary, function (d) { return d[metric]; }) || 1;
+  const wLeft = d3.scaleLinear().domain([0, maxN]).range([0, sideW - 40]);
+  const wRight = d3.scaleLinear().domain([0, maxPay]).range([0, sideW - 56]);
+
+  detailSvg.select(".dhead-left").attr("x", leftEdge).text("Respondents");
+  detailSvg.select(".dhead-right").attr("x", rightStart).text(metricLabel(metric) + " salary");
+
+  const rows = detailRows.selectAll("g.row")
+    .data(summary, function (d) { return d.key; })
+    .join(function (enter) {
+      const g = enter.append("g").attr("class", "row")
+        .attr("transform", function (d, i) { return "translate(0," + rowY(i) + ")"; });
+      g.append("rect").attr("class", "drow-bg").attr("width", detail.width).attr("height", detail.rowH);
+      g.append("rect").attr("class", "dbar dbar-left").attr("y", 4).attr("height", barH).attr("x", leftEdge).attr("width", 0);
+      g.append("rect").attr("class", "dbar dbar-right").attr("y", 4).attr("height", barH).attr("x", rightStart).attr("width", 0);
+      g.append("text").attr("class", "dlabel").attr("x", leftEdge + detail.centerW / 2).attr("y", midY).attr("dy", "0.35em").attr("text-anchor", "middle");
+      g.append("text").attr("class", "dval dval-left").attr("y", midY).attr("dy", "0.35em").attr("text-anchor", "end");
+      g.append("text").attr("class", "dval dval-right").attr("y", midY).attr("dy", "0.35em");
+      return g;
+    });
+
+  rows.classed("low-sample", function (d) { return d.n < LOW_SAMPLE; })
+    .on("mousemove", showTooltip)
+    .on("mouseleave", hideTooltip);
+
+  rows.transition().duration(CHART_TIME)
+    .attr("transform", function (d, i) { return "translate(0," + rowY(i) + ")"; });
+
+  rows.select(".dlabel").text(function (d) { return shortenLabel(d.key); });
+
+  rows.select(".dbar-left").transition().duration(CHART_TIME)
+    .attr("x", function (d) { return leftEdge - wLeft(d.n); })
+    .attr("width", function (d) { return wLeft(d.n); });
+  rows.select(".dval-left").text(function (d) { return d3.format(",")(d.n); })
+    .transition().duration(CHART_TIME)
+    .attr("x", function (d) { return leftEdge - wLeft(d.n) - 5; });
+
+  rows.select(".dbar-right").transition().duration(CHART_TIME)
+    .attr("width", function (d) { return wRight(d[metric]); });
+  rows.select(".dval-right").text(function (d) { return formatK(d[metric]); })
+    .transition().duration(CHART_TIME)
+    .attr("x", function (d) { return rightStart + wRight(d[metric]) + 5; });
+}

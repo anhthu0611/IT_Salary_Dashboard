@@ -1,6 +1,8 @@
 // state.js - the current filter choices + the data, and helpers to filter it.
 const state = {
   activeTab: "main",     // "main" or "heatmap"
+  sortBy: "salary",      // detail view order: "salary" (Mean/Median) or "respondents"
+  detailMode: false,     // false = normal bar+line chart, true = "Show detail" (respondents | salary)
   fields: new Set(),     // ticked fields of work
   devTypes: new Set(),   // ticked DevTypes
   region: "Global",
