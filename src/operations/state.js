@@ -71,9 +71,15 @@ function getChartRows() {
   return rows;
 }
 
-// rows for the heatmap tab: DevType + Region only (no Field of Work / Country filter on that tab)
+// rows for the heatmap tab, grouped by DevType x Experience.
+// Uses Field of Work + DevType + Region. Country is NOT applied: the heatmap always shows
+// the whole region, even if a country is picked on the main tab.
 function getHeatmapRows() {
-  const rows = getChartRows().filter(function (d) {
+  let rows = getRoleRows();
+  if (state.region !== "Global") {
+    rows = rows.filter(function (d) { return d.region === state.region; });
+  }
+  rows = rows.filter(function (d) {
     return d.expBucket && Number.isFinite(d.salary);
   });
 
