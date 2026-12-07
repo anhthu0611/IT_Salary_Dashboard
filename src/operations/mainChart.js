@@ -1,12 +1,13 @@
-// mainChart.js - bars = mean, line = median (straight segments), one bar per DevType.
-// Low sample (N < 10): faded bar + hollow median dot.
+// mainChart.js - bars = mean, a horizontal tick across each bar = median, one bar per DevType.
+// No line between roles: roles have no natural order, so a line would suggest a fake trend.
+// Low sample (N < 10): faded bar + dashed median tick.
 const chartSize = { width: 860, height: 470 };
 const chartMargin = { top: 16, right: 16, bottom: 175, left: 100 };
 const innerWidth = chartSize.width - chartMargin.left - chartMargin.right;
 const innerHeight = chartSize.height - chartMargin.top - chartMargin.bottom;
 const CHART_TIME = 600;
 
-let chartGroup, gridGroup, xAxisGroup, yAxisGroup, barsGroup, linePath, dotsGroup;
+let chartGroup, gridGroup, xAxisGroup, yAxisGroup, barsGroup, ticksGroup;
 
 function initMainChart() {
   const svg = d3.select("#main-chart")
@@ -18,8 +19,7 @@ function initMainChart() {
   xAxisGroup = chartGroup.append("g").attr("class", "x-axis").attr("transform", "translate(0," + innerHeight + ")");
   yAxisGroup = chartGroup.append("g").attr("class", "y-axis");
   barsGroup = chartGroup.append("g").attr("class", "bars");
-  linePath = chartGroup.append("path").attr("class", "median-line");
-  dotsGroup = chartGroup.append("g").attr("class", "dots");
+  ticksGroup = chartGroup.append("g").attr("class", "median-ticks");
 }
 
 function shortenLabel(text) {
@@ -76,21 +76,16 @@ function drawMainChart(summary) {
     .attr("y", function (d) { return y(d.mean); })
     .attr("height", function (d) { return innerHeight - y(d.mean); });
 
-  // ----- line (median): straight segments, no smoothing -----
-  const lineMaker = d3.line()
-    .x(function (d) { return x(d.key) + x.bandwidth() / 2; })
-    .y(function (d) { return y(d.median); })
-    .curve(d3.curveLinear);
-
-  linePath.datum(summary).transition().duration(CHART_TIME).attr("d", lineMaker);
-
-  dotsGroup.selectAll("circle")
+  // ----- median: a tick exactly as wide as its bar (edge to edge, nothing sticks out) -----
+  ticksGroup.selectAll("line.median-tick")
     .data(summary, function (d) { return d.key; })
     .join(
       function (enter) {
-        return enter.append("circle").attr("r", 3.5)
-          .attr("cx", function (d) { return x(d.key) + x.bandwidth() / 2; })
-          .attr("cy", innerHeight);
+        return enter.append("line").attr("class", "median-tick")
+          .attr("x1", function (d) { return x(d.key); })
+          .attr("x2", function (d) { return x(d.key) + x.bandwidth(); })
+          .attr("y1", innerHeight)
+          .attr("y2", innerHeight);
       },
       function (update) { return update; },
       function (exit) { return exit.remove(); }
@@ -99,8 +94,10 @@ function drawMainChart(summary) {
     .on("mousemove", showTooltip)
     .on("mouseleave", hideTooltip)
     .transition().duration(CHART_TIME)
-    .attr("cx", function (d) { return x(d.key) + x.bandwidth() / 2; })
-    .attr("cy", function (d) { return y(d.median); });
+    .attr("x1", function (d) { return x(d.key); })
+    .attr("x2", function (d) { return x(d.key) + x.bandwidth(); })
+    .attr("y1", function (d) { return y(d.median); })
+    .attr("y2", function (d) { return y(d.median); });
 }
 
 // ----- tooltip -----

@@ -45,7 +45,8 @@ function resetAllFilters() {
   // resetExperienceFilter() to tick all 6 buckets again; Reset all calls it here.
   if (typeof resetExperienceFilter === "function") resetExperienceFilter();
 
-  // Sort and Metric back to their start values. Show detail is NOT closed.
+  // Sort, Metric and the Median switch back to their start values. Show detail is NOT closed.
+  state.showMedian = false;
   state.sortBy = "salary";
   state.metric = "mean";
   applyDetailMode();
@@ -106,6 +107,12 @@ function onCountryPick(country) {
 function setupDetailButton() {
   document.getElementById("detail-btn").addEventListener("click", switchDetailMode);
 
+  // Median switch: only shows / hides the ticks, the data does not change -> no redraw needed
+  document.getElementById("median-switch").addEventListener("click", function () {
+    state.showMedian = !state.showMedian;
+    applyMedianSwitch();
+  });
+
     document.querySelectorAll("#sort-switch .toggle-btn").forEach(function (button) {
     button.addEventListener("click", function () {
       state.sortBy = button.dataset.sort;
@@ -129,6 +136,15 @@ function setupDetailButton() {
       updateDashboard();
     });
   });
+
+// Median switch look + ticks + legend line follow state.showMedian
+function applyMedianSwitch() {
+  const sw = document.getElementById("median-switch");
+  sw.classList.toggle("on", state.showMedian);
+  sw.setAttribute("aria-checked", state.showMedian ? "true" : "false");
+  d3.select("#main-chart .median-ticks").classed("is-hidden", !state.showMedian);
+  document.getElementById("legend-median").hidden = !state.showMedian;
+}
 
 // fade the old chart out, swap, then the new chart fades in (see chartIn in style.css)
 let switchingChart = false;
@@ -158,6 +174,8 @@ function applyDetailMode() {
   document.getElementById("legend-main").hidden = state.detailMode;
   document.getElementById("legend-detail").hidden = !state.detailMode;
   document.getElementById("detail-btn").textContent = state.detailMode ? "Show less" : "Show detail";
+  document.getElementById("median-switch").hidden = state.detailMode;   // detail view has its own Mean/Median
+  applyMedianSwitch();
   document.getElementById("legend-metric").textContent = metricLabel(state.metric);
   document.querySelectorAll("#sort-switch .toggle-btn").forEach(function (b) {
     b.classList.toggle("active", b.dataset.sort === state.sortBy);

@@ -3,6 +3,7 @@ const state = {
   activeTab: "main",     // "main" or "heatmap"
   sortBy: "salary",      // detail view order: "salary" (Mean/Median) or "respondents"
   detailMode: false,     // false = normal bar+line chart, true = "Show detail" (respondents | salary)
+  showMedian: false,     // main chart: median ticks on/off (Median switch, off when the page opens)
   fields: new Set(),     // ticked fields of work
   devTypes: new Set(),   // ticked DevTypes
   region: "Global",

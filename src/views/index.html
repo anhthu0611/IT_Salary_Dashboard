@@ -98,6 +98,10 @@
                 <button type="button" class="toggle-btn" data-metric="mean">Mean</button>
                 <button type="button" class="toggle-btn" data-metric="median">Median</button>
               </div>
+              <button type="button" class="switch" id="median-switch" role="switch" aria-checked="false" title="Show the median salary of each role">
+                <span class="switch-track"><span class="switch-knob"></span></span>
+                <span>Median</span>
+              </button>
               <button type="button" class="detail-btn" id="detail-btn">Show detail</button>
             </div>
           </div>
@@ -108,7 +112,7 @@
           </div>
           <div class="legend" id="legend-main">
             <span><i class="dot bar-dot"></i> Bars = Mean salary</span>
-            <span><i class="dot line-dot"></i> Line = Median salary</span>
+            <span id="legend-median" hidden><i class="tick-swatch"></i> Tick = Median salary (dashed = fewer than 10)</span>
             <span><i class="dot faded-dot"></i> Faded = fewer than 10 respondents</span>
           </div>
           <div class="legend" id="legend-detail" hidden>

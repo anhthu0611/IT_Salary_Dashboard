@@ -7,6 +7,7 @@
   --line: #e3e5ee;
   --blue: #1f6feb;
   --blue-dark: #1b3fa8;
+  --median-color: #0d1f5c;   /* median tick: darker navy so it stands out on the blue bar */
   --purple: #5b45e6;
   --purple-soft: #eeedfb;
   --warn: #e8a317;
@@ -132,9 +133,10 @@ body {
 .bar { fill: var(--blue); }
 .bar:hover { fill: #1858c0; }
 .bar.low-sample { fill-opacity: 0.4; }
-.median-line { fill: none; stroke: var(--blue-dark); stroke-width: 2; }
-.dots circle { fill: var(--blue-dark); stroke: var(--blue-dark); stroke-width: 2; }
-.dots circle.low-sample { fill: #fff; }
+/* median tick: same width as the bar, flat ends (butt) so it stops exactly at the bar edges */
+.median-tick { stroke: var(--median-color); stroke-width: 3; stroke-linecap: butt; }
+.median-tick.low-sample { stroke-dasharray: 4 3; }
+.tick-swatch { display: inline-block; width: 16px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--median-color); }
 .grid line { stroke: #e6e8f0; }
 .x-axis text { font-size: 11px; fill: #3b3e52; }
 .y-axis text { font-size: 12px; fill: #5a5e72; }
@@ -287,6 +289,31 @@ body {
   border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .detail-btn:hover { background: #e0ddf8; }
+/* Median on/off switch (main chart only) */
+.switch {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px;
+  background: #fff; color: var(--muted);
+  border: 1px solid #cfd2de; border-radius: 8px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.switch:hover { border-color: var(--purple); }
+.switch-track {
+  position: relative; width: 30px; height: 16px; border-radius: 8px;
+  background: #cfd2de; transition: background 0.2s ease;
+}
+.switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.2s ease;
+}
+.switch.on { color: var(--purple); border-color: var(--purple); }
+.switch.on .switch-track { background: var(--purple); }
+.switch.on .switch-knob { transform: translateX(14px); }
+
+/* median ticks fade in / out when the switch changes */
+.median-ticks { transition: opacity 0.3s ease; }
+.median-ticks.is-hidden { opacity: 0; pointer-events: none; }
+
 .small-toggle { border-radius: 8px; }
 .small-toggle .toggle-btn { padding: 6px 12px; font-size: 13px; }
 
