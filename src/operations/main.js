@@ -24,7 +24,8 @@ function setupFilters() {
 }
 
 // ----- Reset all -----
-// Field = all fields, DevType = all roles, Region = Global, Country = none.
+// Field = all fields, DevType = all roles, Region = Global, Country = none,
+// Sort = salary, Metric = Mean (Show detail stays open or closed as it was).
 // Region view goes back to its start text and Country view hides (both follow state in updateDashboard).
 function resetAllFilters() {
   closeAllPanels();
@@ -43,6 +44,12 @@ function resetAllFilters() {
   // Experience filter lives on the Heatmap tab (T2). When it exists, it should define
   // resetExperienceFilter() to tick all 6 buckets again; Reset all calls it here.
   if (typeof resetExperienceFilter === "function") resetExperienceFilter();
+
+  // Sort, Metric and the Median switch back to their start values. Show detail is NOT closed.
+  state.showMedian = false;
+  state.sortBy = "salary";
+  state.metric = "mean";
+  applyDetailMode();
 
   updateDashboard();
 }
@@ -100,6 +107,12 @@ function onCountryPick(country) {
 function setupDetailButton() {
   document.getElementById("detail-btn").addEventListener("click", switchDetailMode);
 
+  // Median switch: only shows / hides the ticks, the data does not change -> no redraw needed
+  document.getElementById("median-switch").addEventListener("click", function () {
+    state.showMedian = !state.showMedian;
+    applyMedianSwitch();
+  });
+
     document.querySelectorAll("#sort-switch .toggle-btn").forEach(function (button) {
     button.addEventListener("click", function () {
       state.sortBy = button.dataset.sort;
@@ -123,6 +136,15 @@ function setupDetailButton() {
       updateDashboard();
     });
   });
+
+// Median switch look + ticks + legend line follow state.showMedian
+function applyMedianSwitch() {
+  const sw = document.getElementById("median-switch");
+  sw.classList.toggle("on", state.showMedian);
+  sw.setAttribute("aria-checked", state.showMedian ? "true" : "false");
+  d3.select("#main-chart .median-ticks").classed("is-hidden", !state.showMedian);
+  document.getElementById("legend-median").hidden = !state.showMedian;
+}
 
 // fade the old chart out, swap, then the new chart fades in (see chartIn in style.css)
 let switchingChart = false;
@@ -152,6 +174,8 @@ function applyDetailMode() {
   document.getElementById("legend-main").hidden = state.detailMode;
   document.getElementById("legend-detail").hidden = !state.detailMode;
   document.getElementById("detail-btn").textContent = state.detailMode ? "Show less" : "Show detail";
+  document.getElementById("median-switch").hidden = state.detailMode;   // detail view has its own Mean/Median
+  applyMedianSwitch();
   document.getElementById("legend-metric").textContent = metricLabel(state.metric);
   document.querySelectorAll("#sort-switch .toggle-btn").forEach(function (b) {
     b.classList.toggle("active", b.dataset.sort === state.sortBy);
@@ -251,7 +275,7 @@ function updateHeatmapSubtitle() {
   const expText = buckets.length === experienceBuckets.length
     ? "all 6 buckets"
     : buckets.join(", ") + " yrs";
-  const place = state.country || state.region;
+  const place = state.region;   // heatmap ignores Country
 
   document.getElementById("heatmap-title").textContent =
     metricName + " salary (USD / yr) by DevType × Experience";
