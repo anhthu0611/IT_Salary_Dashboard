@@ -24,7 +24,8 @@ function setupFilters() {
 }
 
 // ----- Reset all -----
-// Field = all fields, DevType = all roles, Region = Global, Country = none.
+// Field = all fields, DevType = all roles, Region = Global, Country = none,
+// Sort = salary, Metric = Mean (Show detail stays open or closed as it was).
 // Region view goes back to its start text and Country view hides (both follow state in updateDashboard).
 function resetAllFilters() {
   closeAllPanels();
@@ -43,6 +44,11 @@ function resetAllFilters() {
   // Experience filter lives on the Heatmap tab (T2). When it exists, it should define
   // resetExperienceFilter() to tick all 6 buckets again; Reset all calls it here.
   if (typeof resetExperienceFilter === "function") resetExperienceFilter();
+
+  // Sort and Metric back to their start values. Show detail is NOT closed.
+  state.sortBy = "salary";
+  state.metric = "mean";
+  applyDetailMode();
 
   updateDashboard();
 }
@@ -251,7 +257,7 @@ function updateHeatmapSubtitle() {
   const expText = buckets.length === experienceBuckets.length
     ? "all 6 buckets"
     : buckets.join(", ") + " yrs";
-  const place = state.country || state.region;
+  const place = state.region;   // heatmap ignores Country
 
   document.getElementById("heatmap-title").textContent =
     metricName + " salary (USD / yr) by DevType × Experience";
